@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta del Mago en Lordran: Jefes y NPCs clave</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #24170f;
+    --ink-soft: #4a3728;
+    --gold: #7a5a1c;
+    --gold-line: #8d6b2f;
+    --gold-deep: #5c4314;
+    --parchment: #f2e4c6;
+    --parchment-deep: #e6d2a6;
+    --red: #8d2424;
+    --blue: #1b466e;
+    --purple: #54286f;
+    --desk: #120e0c;
+    --medal: 38px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Cormorant Garamond", "Liberation Serif", "DejaVu Serif", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.25;
+    background:
+      radial-gradient(ellipse at 50% 0%, #2a211b 0%, var(--desk) 55%);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .desk {
+    padding: 28px 16px 40px;
+  }
+
+  .parchment {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 34px 32px 26px;
+    background-color: var(--parchment);
+    background-image:
+      radial-gradient(ellipse at 8% 6%, rgba(138, 90, 48, 0.09), transparent 36%),
+      radial-gradient(ellipse at 96% 94%, rgba(90, 52, 28, 0.1), transparent 42%),
+      radial-gradient(ellipse at 78% 18%, rgba(88, 48, 28, 0.05), transparent 28%),
+      radial-gradient(ellipse at 50% 50%, rgba(255, 250, 236, 0.45), transparent 72%);
+    border: 1px solid var(--gold-deep);
+    box-shadow:
+      inset 0 0 0 7px var(--parchment),
+      inset 0 0 0 8px rgba(141, 107, 47, 0.55),
+      inset 0 0 90px rgba(92, 58, 24, 0.14),
+      0 22px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  .grain,
+  .corners {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .grain {
+    opacity: 0.14;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .corner {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    color: var(--gold-line);
+  }
+
+  .corner.tl { top: 8px; left: 8px; }
+  .corner.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+  .corner.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+  .corner.br { bottom: 8px; right: 8px; transform: scale(-1); }
+
+  .sheet {
+    position: relative;
+    z-index: 1;
+    display: flow-root;
+  }
+
+  .mast {
+    display: flow-root;
+    margin-bottom: 8px;
+  }
+
+  .mast-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .compass {
+    width: 58px;
+    height: 58px;
+    flex: none;
+  }
+
+  .kicker {
+    margin: 0 0 4px;
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: clamp(28px, 3.4vw, 38px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+  }
+
+  .deck {
+    margin: 4px 0 0;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    max-width: 520px;
+  }
+
+  .ornament span {
+    height: 1px;
+    flex: 1;
+    background: var(--gold-line);
+  }
+
+  .ornament svg { flex: none; display: block; }
+
+  .side {
+    float: right;
+    width: 286px;
+    margin: 0 0 10px 26px;
+  }
+
+  .panel {
+    position: relative;
+    border: 1px solid rgba(122, 90, 28, 0.75);
+    background: rgba(255, 248, 230, 0.28);
+    padding: 16px 14px 14px;
+  }
+
+  .panel + .panel { margin-top: 16px; }
+
+  .panel::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(36, 23, 15, 0.18);
+    pointer-events: none;
+  }
+
+  .panel h2 {
+    margin: 0 0 12px;
+    text-align: center;
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-deep);
+  }
+
+  .legend ul,
+  .route,
+  .facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 4px;
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+
+  .legend li + li {
+    border-top: 1px solid rgba(36, 23, 15, 0.08);
+    margin-top: 4px;
+    padding-top: 7px;
+  }
+
+  .icon-skull,
+  .icon-scroll,
+  .icon-wand,
+  .icon-arrow {
+    width: 18px;
+    height: 18px;
+    display: block;
+    flex: none;
+    overflow: visible;
+  }
+
+  .icon-skull { color: var(--red); }
+  .icon-scroll { color: var(--blue); }
+  .icon-wand { color: var(--purple); }
+  .icon-arrow { color: var(--gold); }
+
+  .check label {
+    display: grid;
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    margin: 0;
+    padding: 6px 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.22;
+  }
+
+  .check label + label {
+    border-top: 1px solid rgba(36, 23, 15, 0.08);
+  }
+
+  .check input {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    margin: 3px 0 0;
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    display: grid;
+    place-items: center;
+  }
+
+  .check input:checked::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--ink);
+  }
+
+  .check input:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .route {
+    position: relative;
+    clear: none;
+    pointer-events: none;
+  }
+
+  .stop { pointer-events: auto; }
+
+  .stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--medal) minmax(0, 1fr);
+    column-gap: 14px;
+    padding: 10px 0 18px;
+  }
+
+  .stop:last-child { padding-bottom: 2px; }
+
+  .rail {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .rail::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: calc(var(--medal) / 2);
+    bottom: -2px;
+    width: 2px;
+    background: var(--gold-line);
+    transform: translateX(-50%);
+  }
+
+  .stop:last-child .rail::before { display: none; }
+
+  .medal {
+    width: var(--medal);
+    height: var(--medal);
+    display: grid;
+    place-items: center;
+    border: 1.5px solid var(--gold-line);
+    border-radius: 50%;
+    background: var(--parchment);
+    box-shadow: 0 0 0 3px var(--parchment), 0 0 0 4.5px rgba(141, 107, 47, 0.85);
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-deep);
+    position: relative;
+    z-index: 1;
+  }
+
+  .finale .medal {
+    background: var(--gold-line);
+    color: #f7f0df;
+    border-color: var(--gold-deep);
+  }
+
+  .chevron {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: -8px;
+    width: 18px;
+    height: 12px;
+    transform: translateX(-50%);
+    color: var(--gold);
+  }
+
+  .stop:last-child .chevron { display: none; }
+
+  .stop h3 {
+    min-height: var(--medal);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 2px;
+  }
+
+  .fact {
+    display: grid;
+    grid-template-columns: 18px 48px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: start;
+  }
+
+  .fact .icon-skull,
+  .fact .icon-scroll { margin-top: 2px; }
+
+  .role {
+    padding-top: 3px;
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .name {
+    font-size: 17.5px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .tag {
+    margin-left: 6px;
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: 10px;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple);
+    white-space: nowrap;
+  }
+
+  .tag.final { color: var(--gold); }
+
+  .tip {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    margin-top: 2px;
+    font-size: 15.5px;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.25;
+    color: #3c2c20;
+  }
+
+  .tip .icon-wand { margin-top: 1px; }
+
+  .colophon {
+    clear: both;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    color: var(--gold);
+    font-family: Cinzel, "Liberation Serif", serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .colophon span.rule {
+    height: 1px;
+    flex: 1;
+    background: rgba(141, 107, 47, 0.55);
+  }
+
+  @media (max-width: 860px) {
+    .parchment { padding: 36px 16px 20px; }
+    .side {
+      float: none;
+      display: contents;
+      width: auto;
+      margin: 0;
+    }
+    .sheet { display: flex; flex-direction: column; gap: 16px; }
+    .mast { order: 1; margin-bottom: 0; }
+    .legend { order: 2; }
+    .route { order: 3; }
+    .check { order: 4; margin-top: 0; }
+    .colophon { order: 5; }
+    .compass { width: 46px; height: 46px; }
+    h1 { font-size: 28px; }
+  }
+
+  @media (max-width: 520px) {
+    .fact { grid-template-columns: 16px 42px minmax(0, 1fr); }
+    .name { font-size: 16.5px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .desk { padding: 0; }
+    .parchment {
+      max-width: none;
+      box-shadow: none;
+      border: 1px solid var(--gold-deep);
+    }
+  }
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-skull" viewBox="0 0 24 24">
+    <path fill="currentColor" fill-rule="evenodd" d="M12 1.5c-4.8 0-8.6 3.6-8.6 8.2 0 2.9 1.5 5.4 3.8 6.8v2c0 .7.6 1.3 1.3 1.3H10v2.6h1.7v-2.6h.6v2.6H14v-2.6h1.5c.7 0 1.3-.6 1.3-1.3v-2c2.3-1.4 3.8-3.9 3.8-6.8 0-4.6-3.8-8.2-8.6-8.2zM8.8 10.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zm6.4 0a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zM9.2 15.1h1.45v2.3H9.2zm2.15 0h1.3v2.3h-1.3zm2 0H14.8v2.3h-1.45z"/>
+  </symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M6.5 3.7h10.4c1 0 1.8.8 1.8 1.8v13.1l-1.8-1.15-1.7 1.15-1.7-1.15-1.7 1.15-1.7-1.15-1.7 1.15-1.8-1.2V5.6c0-.8-.6-1.4-1.3-1.6h.2z"/>
+    <rect x="4.3" y="4.4" width="2.6" height="5" rx="1.3" fill="currentColor"/>
+    <path fill="#f3e6c8" d="M8.6 7.7h6.6v1.2H8.6zm0 2.45h6.6v1.2H8.6zm0 2.45h4.3v1.2H8.6z"/>
+  </symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M2.2 18.4 10.6 10l3.6 3.6-8.4 8.4z"/>
+    <path fill="currentColor" d="m15.4 1.4 1.55 4.15 4.15 1.55-4.15 1.55L15.4 12.8l-1.55-4.15-4.15-1.55 4.15-1.55z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.5v13"/>
+    <path fill="currentColor" d="M12 21.2 6.4 13.6h11.2z"/>
+  </symbol>
+  <symbol id="i-head" viewBox="0 0 24 14">
+    <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M3.5 2.2 12 11.8 20.5 2.2"/>
+  </symbol>
+</svg>
+
+<p class="sr-only">Mapa-infografía de la ruta de mago en Dark Souls, diez estaciones de Asilo Norteño al Horno de la Primera Llama, con jefes, NPCs y el checklist del mago.</p>
+
+<main class="desk">
+  <article class="parchment">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="corners" aria-hidden="true">
+      <svg class="corner tl" viewBox="0 0 46 46"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 42V18Q10 10 18 10h24" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/><circle cx="14" cy="14" r="1.7" fill="currentColor"/></svg>
+      <svg class="corner tr" viewBox="0 0 46 46"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 42V18Q10 10 18 10h24" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/><circle cx="14" cy="14" r="1.7" fill="currentColor"/></svg>
+      <svg class="corner bl" viewBox="0 0 46 46"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 42V18Q10 10 18 10h24" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/><circle cx="14" cy="14" r="1.7" fill="currentColor"/></svg>
+      <svg class="corner br" viewBox="0 0 46 46"><path d="M4 42V14Q4 4 14 4h28" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 42V18Q10 10 18 10h24" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.7"/><circle cx="14" cy="14" r="1.7" fill="currentColor"/></svg>
+    </div>
+
+    <div class="sheet">
+      <aside class="side">
+        <section class="panel legend" aria-labelledby="leyenda-titulo">
+          <h2 id="leyenda-titulo">Leyenda</h2>
+          <ul>
+            <li><svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg> Jefes</li>
+            <li><svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg> NPCs</li>
+            <li><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Consejos de mago</li>
+            <li><svg class="icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg> Ruta</li>
+          </ul>
+        </section>
+
+        <section class="panel check" aria-labelledby="check-titulo">
+          <h2 id="check-titulo">Checklist del Mago</h2>
+          <label><input type="checkbox"> Priorizar Inteligencia 50</label>
+          <label><input type="checkbox"> Comprar todos los hechizos de Griggs y Big Hat Logan</label>
+          <label><input type="checkbox"> Usar Flecha de Alma, Lanza de Alma y hechizos de Cristal</label>
+          <label><input type="checkbox"> Equipar Anillo de la Serpiente de Plata y Sombrero Grande de Logan</label>
+          <label><input type="checkbox"> Invocar a Solaire en Gárgolas, Golem y Ornstein &amp; Smough</label>
+          <label><input type="checkbox"> Invocar a Mildred en Quelaag y a Beatrice en Cuatro Reyes</label>
+        </section>
+      </aside>
+
+      <header class="mast">
+        <div class="mast-row">
+          <svg class="compass" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#8d6b2f" stroke-width="1.2"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#24170f" stroke-width="0.6"/>
+            <path d="M32 6.5 36.2 32 32 27.2 27.8 32Z" fill="#8d2424"/>
+            <path d="M32 57.5 27.8 32 32 36.8 36.2 32Z" fill="#24170f"/>
+            <path d="M6.5 32 32 27.8 27.2 32 32 36.2Z" fill="#8d6b2f"/>
+            <path d="M57.5 32 32 36.2 36.8 32 32 27.8Z" fill="#8d6b2f"/>
+            <circle cx="32" cy="32" r="2.1" fill="#5c4314"/>
+          </svg>
+          <div>
+            <p class="kicker">Dark Souls · Build de mago</p>
+            <h1>Ruta del Mago en Lordran</h1>
+            <p class="deck">Jefes y NPCs clave</p>
+            <div class="ornament" aria-hidden="true">
+              <span></span>
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .7 11.1 6 6 11.3.9 6Z" fill="#8d6b2f"/></svg>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <ol class="route" aria-label="Ruta numerada del 1 al 10">
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">1</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Asilo Norteño</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Asylum Demon</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Asylum: salta desde la cornisa y remata con hechizos</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span class="name">Oscar de Astora</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">2</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Ciudad de los No Muertos / Parroquia</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span>
+                  <span class="name">Griggs de Vinheim <span class="tag">Mago</span></span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Rescátalo y compra todo su catálogo</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Gárgolas Campana</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Gárgolas: invoca a Solaire y elimina una antes de la segunda</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span class="name">Solaire</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">3</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Parte Baja / Profundidades</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Demonio de Capra</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Capra: sube escaleras y ataca desde arriba</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Dragón Voraz</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Voraz: flanco abierto y Lanza de Alma al cuerpo</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">4</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Blighttown / Campanario</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Quelaag</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Quelaag: invoca a Mildred y evita la lava</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span class="name">Mildred la Comehombres</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">5</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Sen’s Fortress / Anor Londo</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span>
+                  <span class="name">Big Hat Logan <span class="tag">Mago</span></span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Rescátalo para abrir su catálogo</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Golem de Hierro</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Golem: invoca a Solaire y ataca desde el borde</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Ornstein y Smough</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> O&amp;S: invoca a Solaire y elimina uno rápido</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span class="name">Solaire</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">6</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Archivo del Duque</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span>
+                  <span class="name">Big Hat Logan <span class="tag">Mago</span></span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Agota su tienda, cristal incluido</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Seath el Descamado</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Seath: rompe el Cristal Primigenio</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">7</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Nuevo Londo</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Los Cuatro Reyes</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Cuatro Reyes: DPS rápido con Anillo de Covenant</span>
+                </span>
+              </li>
+              <li class="fact">
+                <svg class="icon-scroll" aria-hidden="true"><use href="#i-scroll"/></svg>
+                <span class="role">NPC</span>
+                <span class="name">Beatrice la Bruja</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">8</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Catacumbas / Tumba de los Gigantes</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Nito, Primer Señor de la Muerte</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Nito: usa arma sagrada o ignora esqueletos</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop">
+          <div class="rail">
+            <span class="medal">9</span>
+            <svg class="chevron" viewBox="0 0 24 14" aria-hidden="true"><use href="#i-head"/></svg>
+          </div>
+          <div>
+            <h3>Ruinas de los Demonios / Izalith</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Lecho del Caos</span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Lecho: rompe los orbes y salta al centro</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="stop finale">
+          <div class="rail">
+            <span class="medal">10</span>
+          </div>
+          <div>
+            <h3>Jardín Cristalino / Horno de la Primera Llama</h3>
+            <ul class="facts">
+              <li class="fact">
+                <svg class="icon-skull" aria-hidden="true"><use href="#i-skull"/></svg>
+                <span class="role">Jefe</span>
+                <span>
+                  <span class="name">Gwyn, Señor de la Ceniza <span class="tag final">Final</span></span>
+                  <span class="tip"><svg class="icon-wand" aria-hidden="true"><use href="#i-wand"/></svg> Gwyn: esquiva y castiga con hechizos rápidos</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <p class="colophon"><span class="rule"></span> Lordran · ruta 1–10 <span class="rule"></span></p>
+    </div>
+  </article>
+</main>
+</body>
+</html>
