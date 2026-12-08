@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScanPDF</string>
+
+    <string name="finish">Finish</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="retake">Retake</string>
+    <string name="create_pdf">Create PDF</string>
+
+    <string name="cd_shutter">Take photo</string>
+    <string name="cd_flash_off">Flash off</string>
+    <string name="cd_flash_on">Flash on</string>
+    <string name="cd_flash_auto">Flash auto</string>
+    <string name="cd_thumbnail">Page %1$d. Delete or retake</string>
+
+    <string name="camera_starting">Starting camera…</string>
+    <string name="capture_hint">Place the document in the frame, then take a photo.</string>
+    <string name="camera_unavailable">The camera is unavailable.</string>
+    <string name="camera_in_use">The camera is being used by another app.</string>
+    <string name="camera_disabled">The camera is disabled by a device policy.</string>
+    <string name="camera_dnd">Do Not Disturb is blocking the camera. Turn it off and try again.</string>
+    <string name="capture_failed">Could not take the photo. Try again.</string>
+    <string name="capture_interrupted">The photo was interrupted. Try again.</string>
+    <string name="compress_failed">Could not save the photo. Try again.</string>
+
+    <string name="permission_title">Camera access needed</string>
+    <string name="permission_body">ScanPDF uses the camera to photograph documents. It does not ask for storage access. Photos stay in the app until you export a PDF.</string>
+    <string name="permission_denied">Camera permission was denied. Allow it in Settings to scan documents.</string>
+    <string name="permission_allow">Allow camera</string>
+    <string name="permission_settings">Open Settings</string>
+
+    <string name="retake_banner">Next photo replaces page %1$d</string>
+    <string name="page_actions_title">Page %1$d</string>
+    <string name="page_actions_body">Retake replaces this page. Delete removes it from the document.</string>
+    <plurals name="page_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+
+    <string name="name_dialog_title">Name your scan</string>
+    <string name="name_dialog_body">Choose a file name. The app adds .pdf for you.</string>
+    <string name="name_label">File name</string>
+    <string name="name_pdf_suffix">.pdf is added automatically</string>
+    <string name="name_error_empty">Enter a name.</string>
+    <string name="name_error_invalid">The name cannot include \\ / : * ? \" &lt; &gt; |</string>
+    <string name="name_error_long">The name is too long.</string>
+
+    <string name="creating_pdf">Creating PDF…</string>
+    <string name="creating_pdf_progress">Creating PDF… %1$d of %2$d</string>
+    <string name="creating_pdf_hint">One photo per A4 page. This can take a moment.</string>
+    <string name="export_failed">Could not create the PDF. Your photos are still here.</string>
+
+    <string name="result_title">PDF ready</string>
+    <string name="result_summary">%1$s · %2$s</string>
+    <string name="save_to_device">Save to device</string>
+    <string name="share">Share</string>
+    <string name="open_pdf">Open PDF</string>
+    <string name="new_scan">New scan</string>
+    <string name="share_chooser">Share PDF</string>
+    <string name="saved_message">Saved to Documents/ScanPDF</string>
+    <string name="saved_renamed_message">Saved as %1$s in Documents/ScanPDF</string>
+    <string name="already_saved">Already saved to Documents/ScanPDF</string>
+    <string name="saved_as">Saved as %1$s</string>
+    <string name="save_failed">Could not save the PDF to Documents.</string>
+    <string name="pdf_missing">The PDF is no longer available. Scan the document again.</string>
+    <string name="no_pdf_app">No app found to open PDFs.</string>
+    <string name="share_failed">Could not open the share sheet.</string>
+</resources>
